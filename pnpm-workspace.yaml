@@ -1,0 +1,11 @@
+ignoredBuiltDependencies:
+  - puppeteer
+
+onlyBuiltDependencies:
+  - '@firebase/util'
+  - bcrypt
+  - better-sqlite3
+  - esbuild
+  - protobufjs
+  - sharp
+  - sqlite3

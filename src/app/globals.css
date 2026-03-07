@@ -1,0 +1,511 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+
+/* Entrance animations */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0% { filter: drop-shadow(0 0 5px rgba(68, 136, 255, 0.7)); }
+  50% { filter: drop-shadow(0 0 25px rgba(68, 136, 255, 0.9)); }
+  100% { filter: drop-shadow(0 0 5px rgba(68, 136, 255, 0.7)); }
+}
+
+@keyframes revealText {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    opacity: 0;
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3s infinite;
+}
+
+.animate-reveal {
+  animation: revealText 1s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-700 {
+  animation-delay: 0.7s;
+}
+
+.delay-900 {
+  animation-delay: 0.9s;
+}
+
+.delay-1100 {
+  animation-delay: 1.1s;
+}
+
+/* Starry background animation */
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: white;
+  animation: twinkle 3s infinite ease-in-out;
+  opacity: 0;
+  animation: fadeIn 3s ease-out forwards, twinkle 3s 3s infinite ease-in-out;
+}
+
+.star:nth-child(odd) {
+  background-color: #ffffff;
+  animation-delay: 1.5s;
+}
+
+.star:nth-child(3n) {
+  background-color: #4488ff;
+  animation-delay: 0.5s;
+}
+
+.star:nth-child(7n) {
+  width: 3px;
+  height: 3px;
+  animation-delay: 2s;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 50%, rgba(255,255,255,0) 100%);
+  animation: shoot 8s infinite ease-out;
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(-100px) translateY(-100px) rotate(45deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  4% {
+    transform: translateX(100px) translateY(100px) rotate(45deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Landing page specific styles */
+.echo-title {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 15px rgba(68, 136, 255, 0.7));
+  opacity: 0;
+}
+
+.echo-title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ffffff;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0;
+  animation: fadeIn 1s 0.7s forwards;
+}
+
+.echo-subtitle {
+  color: #a0c8ff;
+  opacity: 0;
+  letter-spacing: 1px;
+}
+
+.sign-in-button {
+  background: linear-gradient(90deg, #4488ff, #0055cc);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(68, 136, 255, 0.6);
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.sign-in-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(68, 136, 255, 0.8);
+}
+
+/* Animated network lines for the background */
+.network-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(68, 136, 255, 0) 0%, rgba(68, 136, 255, 0.5) 50%, rgba(68, 136, 255, 0) 100%);
+  opacity: 0;
+  transform-origin: left center;
+}
+
+@keyframes drawLine {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Instagram-like skeleton loading animation */
+@keyframes skeleton-pulse {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton-pulse {
+  background-color: rgba(0, 0, 0, 0.05);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .skeleton-pulse {
+  background-color: rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+.animate-skeleton-fade {
+  animation: skeleton-fade 0.5s ease-out forwards;
+}
+
+@keyframes skeleton-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Update skeleton style for more Instagram-like appearance */
+.skeleton {
+  @apply bg-gray-200 dark:bg-gray-700 rounded-md overflow-hidden relative;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+}
+
+.dark .skeleton::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+@layer base {
+  :root {
+    --background: 210 50% 98%; /* Light blue-tinted white */
+    --foreground: 220 70% 15%; /* Dark blue for text */
+    --card: 0 0% 100%;
+    --card-foreground: 220 70% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 70% 15%;
+    --primary: 214 100% 50%; /* Bright blue #0066ff */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --secondary: 213 100% 65%; /* Lighter blue #4488ff */
+    --secondary-foreground: 0 0% 100%; /* White text on secondary */
+    --muted: 213 30% 94%; /* Very light blue for muted areas */
+    --muted-foreground: 215 40% 40%; /* Muted blue text */
+    --accent: 213 100% 75%; /* Pale blue #80b3ff */
+    --accent-foreground: 220 70% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 30% 90%; /* Light blue border */
+    --input: 214 30% 96%; /* Light blue input background */
+    --ring: 214 100% 50%; /* Blue ring color */
+    --chart-1: 214 100% 60%;
+    --chart-2: 195 100% 50%;
+    --chart-3: 225 90% 65%;
+    --chart-4: 200 100% 60%;
+    --chart-5: 180 100% 50%;
+    --radius: 0.5rem;
+
+    /* Sidebar specific theme variables */
+    --sidebar-background: 214 100% 50%; /* Blue background #0066ff */
+    --sidebar-foreground: 0 0% 100%;    /* White text */
+    --sidebar-primary: 214 80% 60%;    /* Lighter blue for active item BG */
+    --sidebar-primary-foreground: 0 0% 100%; /* White text for active item */
+    --sidebar-accent: 214 90% 45%;     /* Slightly darker blue for hover BG */
+    --sidebar-accent-foreground: 0 0% 100%; /* White text for hover */
+    --sidebar-border: 214 100% 40%;     /* Darker blue for borders */
+    --sidebar-ring: 214 100% 65%;       /* Light blue for focus ring */
+  }
+
+  .dark {
+    --background: 220 70% 10%; /* Dark blue background */
+    --foreground: 0 0% 98%; /* Off-white for text */
+    --card: 222 60% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 60% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 214 100% 50%; /* Bright blue #0066ff */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 70% 40%; /* Darker blue for secondary */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 223 50% 20%;
+    --muted-foreground: 215 30% 70%;
+    --accent: 216 70% 35%; /* Dark blue accent */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 60% 20%;
+    --input: 217 60% 18%;
+    --ring: 214 100% 50%;
+    --chart-1: 214 100% 60%;
+    --chart-2: 195 100% 50%;
+    --chart-3: 225 90% 65%;
+    --chart-4: 200 100% 60%;
+    --chart-5: 180 100% 50%;
+
+    /* Sidebar specific theme variables for dark mode */
+    --sidebar-background: 214 100% 25%; /* Dark blue: #004080 */
+    --sidebar-foreground: 0 0% 95%;    /* Light text */
+    --sidebar-primary: 214 90% 40%;    /* Medium blue for active item BG */
+    --sidebar-primary-foreground: 0 0% 100%; /* White text for active item */
+    --sidebar-accent: 214 80% 30%;     /* Hover BG, slightly lighter than bg */
+    --sidebar-accent-foreground: 0 0% 100%; /* White text for hover */
+    --sidebar-border: 214 100% 20%;     /* Border */
+    --sidebar-ring: 214 90% 50%;       /* Ring */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Ice-colored Scrollbar for Employee Dashboard */
+.employee-scrollbar::-webkit-scrollbar,
+[class*="employee"] ::-webkit-scrollbar,
+[class*="employee-"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.employee-scrollbar::-webkit-scrollbar-track,
+[class*="employee"] ::-webkit-scrollbar-track,
+[class*="employee-"] ::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.3);
+  border-radius: 8px;
+}
+
+.employee-scrollbar::-webkit-scrollbar-thumb,
+[class*="employee"] ::-webkit-scrollbar-thumb,
+[class*="employee-"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a5f3fc, #7dd3fc);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.employee-scrollbar::-webkit-scrollbar-thumb:hover,
+[class*="employee"] ::-webkit-scrollbar-thumb:hover,
+[class*="employee-"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #7dd3fc, #38bdf8);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Dark mode scrollbar */
+.dark .employee-scrollbar::-webkit-scrollbar-track,
+.dark [class*="employee"] ::-webkit-scrollbar-track,
+.dark [class*="employee-"] ::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.4);
+}
+
+.dark .employee-scrollbar::-webkit-scrollbar-thumb,
+.dark [class*="employee"] ::-webkit-scrollbar-thumb,
+.dark [class*="employee-"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #0c4a6e, #0369a1);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark .employee-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark [class*="employee"] ::-webkit-scrollbar-thumb:hover,
+.dark [class*="employee-"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0369a1, #0284c7);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar support */
+@supports (scrollbar-color: auto) {
+  .employee-scrollbar,
+  [class*="employee"] *,
+  [class*="employee-"] * {
+    scrollbar-width: thin;
+    scrollbar-color: #7dd3fc rgba(226, 232, 240, 0.3);
+  }
+  
+  .dark .employee-scrollbar,
+  .dark [class*="employee"] *,
+  .dark [class*="employee-"] * {
+    scrollbar-color: #0369a1 rgba(17, 24, 39, 0.4);
+  }
+}
+
+/* Custom White-Blue Scrollbar for Admin Dashboard */
+.admin-scrollbar::-webkit-scrollbar,
+[class*="admin"] ::-webkit-scrollbar,
+[class*="admin-"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-track,
+[class*="admin"] ::-webkit-scrollbar-track,
+[class*="admin-"] ::-webkit-scrollbar-track {
+  background: rgba(2, 12, 27, 0.4);
+  border-radius: 8px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb,
+[class*="admin"] ::-webkit-scrollbar-thumb,
+[class*="admin-"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ffffff, #bae6fd);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb:hover,
+[class*="admin"] ::-webkit-scrollbar-thumb:hover,
+[class*="admin-"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #bae6fd, #93c5fd);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar support for admin */
+@supports (scrollbar-color: auto) {
+  .admin-scrollbar,
+  [class*="admin"] *,
+  [class*="admin-"] * {
+    scrollbar-width: thin;
+    scrollbar-color: #bae6fd rgba(2, 12, 27, 0.4);
+  }
+}
